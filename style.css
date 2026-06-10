@@ -1,0 +1,88 @@
+:root { --gold: #ffb703; --parchment: #f4e4bc; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: "Microsoft JhengHei", serif; }
+
+.full-screen-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #001219 url('assets/ocean-bg.jpg') center/cover; display: flex; justify-content: center; align-items: center; z-index: 5000; }
+.start-box { background: rgba(0,0,0,0.92); padding: 50px; border: 8px solid var(--gold); border-radius: 30px; text-align: center; color: white; }
+.title-glow { font-size: 55px; color: var(--gold); text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); margin-top: 0; margin-bottom: 20px; letter-spacing: 2px; }
+.hint-section { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+.silhouette-container { display: flex; justify-content: center; gap: 30px; }
+.silhouette { width: 85px; height: 85px; border-radius: 50%; border: 3px solid var(--gold); background-color: #000; background-size: cover; filter: brightness(0); box-shadow: 0 0 15px var(--gold); }
+.m-name { display: block; margin-top: 10px; font-size: 14px; color: var(--gold); font-weight: bold; }
+.start-box input { padding: 15px; font-size: 24px; width: 300px; border-radius: 10px; margin: 20px 0; text-align: center; background: #fff; color: #000; }
+
+button { cursor: pointer; }
+.close-small-btn, .tree-box button, .puzzle-box button, .use-btn, .inventory-box button, #story-next-btn { background: var(--gold); color: black; border: none; padding: 15px 30px; font-size: 20px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+.close-small-btn:hover, .tree-box button:hover, .puzzle-box button:hover, .use-btn:hover, .inventory-box button:hover, #story-next-btn:hover { background: #e0a000; transform: scale(1.05); }
+
+#world { width: 100vw; height: 100vh; background: url('assets/ocean-bg.jpg') no-repeat center; background-size: 100% 100%; position: relative; }
+#player { width: 100px; height: 100px; position: absolute; z-index: 100; background: url('assets/player-ship.png') center/contain no-repeat; filter: drop-shadow(0 0 15px var(--gold)); transition: transform 0.2s; }
+.npc { position: absolute; width: 80px; height: 80px; border: 3px solid var(--gold); border-radius: 50%; background-size: cover; z-index: 50; transition: transform 0.5s, opacity 0.5s; background-color:#000; }
+
+.dialog-card { background: var(--parchment); color: #432818; padding: 40px; border-radius: 15px; border: 8px solid #432818; width: 550px; text-align: center; }
+#npc-avatar { width: 120px; height: 120px; margin: 0 auto 15px; border-radius: 50%; border: 4px solid var(--gold); background-size: cover; background-position: center; background-color: #000; box-shadow: 0 0 15px var(--gold); }
+#quiz-options button { display: block; width: 100%; padding: 22px; margin: 15px 0; cursor: pointer; background: #432818; color: white; border-radius: 15px; font-size: 24px; font-weight: bold; border: none; box-shadow: 0 6px 0 #22150a; transition: 0.2s; }
+#quiz-options button:hover { background: var(--gold); color: black; transform: translateY(-3px); box-shadow: 0 9px 0 #8c6a00; }
+
+.reward-card { background: white; padding: 50px; border-radius: 30px; border: 10px solid gold; text-align: center; min-width: 400px; box-shadow: 0 0 100px rgba(255,215,0,0.6); z-index: 3000; }
+#reward-icon-box img { width: 180px; height: 180px; object-fit: contain; }
+
+.flying-card { position: fixed; width: 80px; height: 80px; border-radius: 50%; border: 3px solid gold; background-size: cover; z-index: 9999; transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); background-color: #000; }
+
+#hud { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); width: 92%; z-index: 1000; background: rgba(0,0,0,0.85); color: var(--gold); padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; border: 3px solid var(--gold); border-radius: 60px; box-sizing: border-box; }
+.hud-btn { background: var(--gold); color: black; border: 2px solid white; padding: 10px 18px; font-weight: bold; border-radius: 30px; cursor: pointer; font-size: 16px; margin-left: 10px; }
+
+.tree-box { background: rgba(20,20,30,0.95); border: 5px solid var(--gold); padding: 40px; border-radius: 20px; width: 800px; text-align: center; color: white; }
+.tree-container { display: flex; justify-content: space-around; margin-bottom: 30px; gap: 20px; }
+.branch { display: flex; flex-direction: column; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; }
+.tree-node { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #666; background-size: cover; filter: brightness(0.2); background-color:#000; transition: 0.3s; }
+.tree-node.active { filter: brightness(1) !important; border-color: gold; box-shadow: 0 0 15px gold; }
+
+.inventory-box { background: var(--parchment); border: 5px solid #432818; padding: 30px; border-radius: 20px; width: 600px; text-align: center; color: #432818; }
+#inventory-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; min-height: 200px; align-items: flex-start; }
+.item-slot { width: 100px; height: 130px; border: 3px dashed #8c6a00; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; background: rgba(255,215,0,0.1); padding: 5px; }
+.item-slot:hover { background: rgba(255,215,0,0.3); transform: scale(1.05); }
+.item-slot.used { opacity: 0.5; filter: grayscale(1); cursor: not-allowed; border-color: #666; background: #eee; }
+
+.puzzle-box { background: #1a1a2e; border: 5px solid gold; padding: 30px; border-radius: 20px; text-align: center; }
+
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+.hidden { display: none !important; }
+
+/* 1. 前導故事美化 */
+.story-box { background: #1a1008 url('assets/parchment-bg.jpg') center/cover; background-blend-mode: multiply; border: 8px solid var(--gold); padding: 50px; border-radius: 20px; width: 700px; max-width: 90%; text-align: center; color: #fff; box-shadow: 0 0 60px rgba(0,0,0,0.9); box-sizing: border-box; }
+.story-content { background: rgba(0, 0, 0, 0.75); padding: 40px; border-radius: 12px; border: 2px solid var(--gold); font-size: 22px; line-height: 1.8; text-align: left; margin: 20px 0; min-height: 220px; display: flex; flex-direction: column; justify-content: center; }
+
+/* 2. 海怪擊落特效 */
+.wrong-container { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#wrong-monster-pic { width: 320px; height: 320px; border-radius: 50%; border: 8px solid red; background-size: cover; background-position: center; background-color: #000; box-shadow: 0 0 60px red; }
+.impact-text { color: #ff3333; font-size: 40px; font-weight: bold; margin-top: 40px; text-shadow: 0 0 20px #000; }
+.wrong-shake-card { animation: shakeAndDrop 1.8s cubic-bezier(.36,.07,.19,.97) both; }
+
+@keyframes shakeAndDrop {
+    0% { transform: scale(1) translate(0, 0); filter: brightness(1); }
+    10% { transform: scale(1.4) translate(-20px, 10px); filter: brightness(2) drop-shadow(0 0 30px red); }
+    20% { transform: scale(1.4) translate(20px, -10px); }
+    30% { transform: scale(1.4) translate(-30px, 0px); }
+    40% { transform: scale(1.4) translate(30px, 10px); }
+    50% { transform: scale(1.4) translate(-10px, -10px); }
+    60% { transform: scale(1.4) translate(20px, 10px); }
+    70% { transform: scale(1.4) translate(-20px, -10px); filter: brightness(1.5) grayscale(0.5); }
+    100% { transform: scale(0.4) translate(0, 800px); opacity: 0; filter: grayscale(1); }
+}
+
+/* 3. 祭司吞噬詛咒特效 (新增大祭司頭像的排版與動畫) */
+.curse-container { text-align: center; color: #ff0055; width: 100vw; height: 100vh; background: radial-gradient(circle, #000 30%, #300 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.curse-visual-wrapper { position: relative; width: 280px; height: 280px; margin-bottom: 50px; display: flex; justify-content: center; align-items: center; }
+.black-hole { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: #000; border: 5px solid #ff0055; box-shadow: 0 0 150px 50px #ff0055; animation: pulseHole 1.5s ease-in-out infinite alternate; }
+/* 大祭司頭像：置於黑洞前方，帶有強烈發光與脈動效果 */
+.curse-priest-pic { position: absolute; width: 230px; height: 230px; border-radius: 50%; background: url('assets/npc2.png') center/cover; z-index: 2; border: 3px solid #ff0000; box-shadow: 0 0 30px #ff0000, inset 0 0 20px #000; animation: floatPriest 1.5s ease-in-out infinite alternate; }
+
+.curse-title { font-size: 75px; font-weight: bold; text-shadow: 0 0 40px red; margin: 0 0 20px; letter-spacing: 8px; animation: textPulsate 1s infinite alternate; z-index: 3; }
+.curse-subtitle { font-size: 30px; color: #ccc; margin-bottom: 50px; text-shadow: 0 0 10px black; z-index: 3; }
+.reload-btn { background: #600; color: white; border: 2px solid red; font-size: 26px; font-weight: bold; padding: 15px 50px; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 3; }
+.reload-btn:hover { background: red; box-shadow: 0 0 30px red; transform: scale(1.1); }
+
+@keyframes pulseHole { 0% { box-shadow: 0 0 100px 30px #ff0055; transform: scale(0.95); } 100% { box-shadow: 0 0 150px 60px #ff0055; transform: scale(1.05); } }
+@keyframes floatPriest { 0% { filter: brightness(0.8) contrast(1.2); transform: scale(0.95); } 100% { filter: brightness(1.3) contrast(1.5) drop-shadow(0 0 40px red); transform: scale(1.05); } }
+@keyframes textPulsate { 0% { text-shadow: 0 0 20px red; } 100% { text-shadow: 0 0 50px red; transform: scale(1.05); } }
+@keyframes drawPath { to { stroke-dashoffset: 0; } }

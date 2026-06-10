@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>curse sea</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詛咒之海：策略旗艦版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <div id="start-overlay" class="full-screen-overlay">
+        <div class="start-box">
+            <h1 class="title-glow">詛咒之海：冒險啟航</h1>
+            <div class="hint-section">
+                <p>—— 建議先擊敗以下守護者取得初始道具 ——</p>
+                <div class="silhouette-container">
+                    <div class="hint-item"><div class="silhouette" style="background-image:url('assets/npc1.png')"></div><span class="m-name">幽靈船長</span></div>
+                    <div class="hint-item"><div class="silhouette" style="background-image:url('assets/npc6.png')"></div><span class="m-name">海人馬</span></div>
+                    <div class="hint-item"><div class="silhouette" style="background-image:url('assets/npc5.png')"></div><span class="m-name">巨型大海蛇</span></div>
+                </div>
+            </div>
+            <input type="text" id="player-name-input" placeholder="輸入冒險者姓名..." autocomplete="off">
+            <br>
+            <button onclick="startGame()">正式啟航</button>
+        </div>
+    </div>
+
+    <div id="story-overlay" class="overlay hidden">
+        <div class="story-box">
+            <h2 id="story-title" style="color: gold; font-size: 36px; margin-bottom: 20px;">📜 航海日誌</h2>
+            <div id="story-content" class="story-content">
+                </div>
+            <div class="story-footer" style="margin-top: 30px;">
+                <button id="story-next-btn" onclick="nextStorySlide()">下一頁 ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="wrong-animation-overlay" class="overlay hidden" style="z-index: 4500; background: rgba(80,0,0,0.85);">
+        <div class="wrong-container">
+            <div id="wrong-monster-pic"></div>
+            <h2 class="impact-text">答題錯誤！遭受海怪猛烈反擊！</h2>
+        </div>
+    </div>
+
+    <div id="curse-overlay" class="overlay hidden" style="z-index: 5000;">
+        <div class="curse-container">
+            <div class="curse-visual-wrapper">
+                <div class="black-hole"></div>
+                <div class="curse-priest-pic"></div>
+            </div>
+            <h1 class="curse-title">祭司的詛咒降臨</h1>
+            <p class="curse-subtitle">你的靈魂已被詛咒之海徹底吞噬...</p>
+            <button onclick="location.reload()" class="reload-btn">重新覺醒</button>
+        </div>
+    </div>
+
+    <div id="hud" class="hidden">
+        <div class="stat">冒險家: <span id="display-name" style="color:white">---</span></div>
+        <div class="stat">生命: <span id="hp-bar">❤️❤️❤️</span></div>
+        <div class="stat">進度: <span id="score-bar" style="color:white">0 / 10</span></div>
+        <div style="display:flex; gap:10px;">
+            <button id="btn-inv" class="hud-btn" onclick="toggleInventory()">🎒 工具包</button>
+            <button id="btn-tree" class="hud-btn" onclick="toggleQuestTree()">🌿 關係圖</button>
+            <button id="btn-map" class="hud-btn" onclick="togglePuzzle()">📜 航海圖</button>
+        </div>
+    </div>
+
+    <div id="world">
+        <div id="player"></div>
+    </div>
+
+    <div id="dialog-overlay" class="overlay hidden">
+        <div class="dialog-card">
+            <div id="npc-avatar"></div>
+            <h2 id="npc-title"></h2>
+            <div id="interaction-content">
+                <p id="npc-text"></p>
+                <div id="quiz-options"></div>
+            </div>
+            <button class="close-small-btn" onclick="closeDialog()">撤退</button>
+        </div>
+    </div>
+
+    <div id="reward-overlay" class="overlay hidden">
+        <div class="reward-card">
+            <h3 style="color:#bf8f00; font-size: 24px;">✨ 獲得戰利品 ✨</h3>
+            <div id="reward-icon-box" style="margin: 20px 0;"></div>
+            <h2 id="reward-item-name" style="font-size: 32px; color: #432818;"></h2>
+            <p style="color:#666; margin-top: 10px;">( 正在收妥戰利品... )</p>
+        </div>
+    </div>
+
+    <div id="inventory-overlay" class="overlay hidden">
+        <div class="inventory-box">
+            <h2>🎒 選擇道具開戰</h2>
+            <div id="inventory-grid"></div>
+            <button onclick="toggleInventory()" style="margin-top:20px;">取消 / 返回航海</button>
+        </div>
+    </div>
+
+    <div id="tree-overlay" class="overlay hidden">
+        <div class="tree-box">
+            <h2 style="margin-bottom: 20px; color: gold;">守護者收集進度</h2>
+            <div class="tree-container">
+                <div class="branch" id="branch-1"></div>
+                <div class="branch" id="branch-2"></div>
+                <div class="branch" id="branch-3"></div>
+                <div class="branch" id="branch-boss" style="border: 2px solid gold; background: rgba(255,215,0,0.1);"></div>
+            </div>
+            <button onclick="toggleQuestTree()" style="margin-top: 20px; font-size: 20px;">🧭 返回航海</button>
+        </div>
+    </div>
+
+    <div id="puzzle-overlay" class="overlay hidden">
+        <div class="puzzle-box">
+            <h2 style="color:gold;">亞特蘭提斯藏寶圖</h2>
+            <div id="map-area" style="position: relative; margin: 20px auto; width: 700px; height: 280px; max-width: 100%; border: 5px solid #555; border-radius: 10px; overflow: hidden; background: #222; transition: all 1s;">
+                <div id="map-locked-hint" style="position: absolute; top:0; left:0; width:100%; height:100%; display: flex; justify-content: center; align-items: center; font-size: 28px; color: #888; background: #1a1a2e; z-index: 2;">
+                    尚未取得藏寶圖...
+                </div>
+                <div id="treasure-map-bg" style="position: absolute; top:0; left:0; width:100%; height:100%; background: url('assets/full-map.jpg') center/cover; z-index: 1;"></div>
+                <svg id="route-svg" viewBox="0 0 750 300" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; display:none; z-index: 3;">
+                    <path id="route-path" d="M 50,250 Q 200,50 375,150 T 700,50" fill="none" stroke="red" stroke-width="12" stroke-dasharray="1000" stroke-dashoffset="1000" />
+                    <text id="x-mark" x="680" y="70" fill="red" font-size="50" font-weight="bold" font-family="sans-serif" style="display:none; filter: drop-shadow(0 0 5px gold);">X</text>
+                </svg>
+            </div>
+            <button onclick="togglePuzzle()">關閉 / 返回航海</button>
+        </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+        <div style="text-align: center; color: gold;">
+            <h1 id="end-title" style="font-size: 60px; text-shadow: 0 0 20px gold; margin-bottom: 20px;"></h1>
+            <h2 id="end-subtitle" style="font-size: 30px; color: white; margin-bottom: 40px; line-height: 1.5;"></h2>
+            <button onclick="location.reload()" style="font-size:24px; padding: 20px 40px; background: var(--gold); border: none; border-radius: 10px; cursor: pointer;">重新啟航</button>
+        </div>
+    </div>
+
+    <div class="hidden">
+        <audio id="bgm" src="assets/bgm.mp3" loop></audio>
+        <audio id="snd-correct" src="assets/correct.mp3"></audio>
+        <audio id="snd-wrong" src="assets/wrong.mp3"></audio>
+        <audio id="snd-victory" src="assets/victory.mp3"></audio>
+        <audio id="snd-curse" src="assets/curse.mp3"></audio> 
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
